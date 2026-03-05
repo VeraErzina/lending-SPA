@@ -1,0 +1,85 @@
+mixin myArticle(obj)
+    .container 
+        img(
+            src=obj.adress
+            width="48px"
+            height="48px"
+            loading="lazy"
+        )
+        h4.container__title= obj.headtext
+        p.container__text= obj.text
+
+
+doctype html
+html 
+    head 
+        meta(
+            charset="utf-8"
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+            )
+        title Testing 
+        link(
+            rel="stylesheet",
+            href="index.css"
+        )
+    body
+        header
+            div.logo
+                .circle 
+                h3 AI
+            div.navigation
+                nav 
+                    h4 Главная
+                    h4 Преимущества
+                button.button.button-secondary.button-secondary-action(type="button" data-modal="main-modal") Получить доступ
+
+            button.header__burger(aria-label="Меню")
+                span.header__burger-line
+                span.header__burger-line
+                span.header__burger-line
+        .page-content 
+            main
+                div.introduction
+                    img(
+                        src="images/Frame 427320356.png"
+                        width="640px"
+                        height="726px"
+                        loading="lazy"
+                    )
+                    div.intro 
+                        div.intro__text
+                            h1 Нейросеть
+                            h2 может все!
+                            h4 Мы уже живем в этой удивительной реальности
+                        button.button.button-main.button-main-action(type="button" data-modal="main-modal") Погрузиться в новый мир
+
+                div.advantages
+                    h2 Преимущества курса
+                    h4 
+                        |Поможем создать 
+                        span корректный промпт
+                        |, чтобы вы получили <br>
+                        |максимально корректный вариант под ваши нужды!
+                
+                div.background Преимущества
+
+                .articles
+                    - let dataArticle = [{adress:"images/Property 1=Goal.png", headtext: "Хотите открыть бизнес?", text: "Нейросеть поможет составить бизнес-план, рассчитать расходы, нарисовать логотип, найти место получше и станет вашим главным деловым партнером"}, {adress:"images/Property 1=Suitcase.png", headtext: "Мечтаете об отпуске?", text: "Нейросеть поможет найти место по вашим запросам, выбрать наилучший сезон, собрать чемодан, подыскать где остановиться и сделать ваш отпуск незабываемым"}, {adress:"images/Property 1=Check list.png", headtext: "Вы студент и нуждаетесь в помощи в учебе?", text: "Нет проблем! Нейросеть - ваш лучший друг, который поможет написать курсовую, решить сложный тест и подготовиться к экзаменам"}, {adress:"images/Property 1=Mental health.png", headtext: "Интересует здоровый образ жизни", text: "Нейросеть поделится советами по сбалансированному питанию, безопасным тренировкам и поддержке мотивации"}];
+                        each obj in dataArticle
+                            +myArticle(obj)
+
+        div.modal#main-modal
+            .modal__container
+                button.modal__close(type="button" aria-label="Закрыть")
+                    span
+                .modal__content                    
+                    h3.modal__title Оставьте заявку
+                    h4.modal__text Мы свяжемся с вами в ближайшее время
+                    img(src="images/Frame 427320366.png" alt="Modal" width="359" height="324" loading="lazy")
+                    form.modal__form
+                        input.modal__input(type="text" placeholder="Введите e-mail" required)
+                    button.button.modal__button Получить доступ
+    
+
+script(src="index.js")
